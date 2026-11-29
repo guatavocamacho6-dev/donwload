@@ -35,14 +35,14 @@
             100% { transform: translateY(0px); }
         }
 
-        /* ===== OVERLAY TUTORIAL ===== */
+        /* ===== OVERLAY TUTORIAL (BLOQUEANTE, SEM BOTÃO DE FECHAR) ===== */
         .tutorial-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,.9);
-            backdrop-filter: blur(6px);
+            background: rgba(0,0,0,.94);
+            backdrop-filter: blur(8px);
             display: none;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
             z-index: 99999;
             padding: 16px;
@@ -53,34 +53,64 @@
         .tutorial-box {
             background: #fff;
             color: #111;
-            max-width: 440px;
+            max-width: 460px;
             width: 100%;
-            border-radius: 20px;
-            padding: 24px 20px;
-            max-height: 92vh;
-            overflow-y: auto;
+            border-radius: 22px;
+            padding: 26px 20px 22px;
+            margin: 20px auto;
             animation: popTutorial .3s ease;
             position: relative;
-            margin: auto;
+            box-shadow: 0 25px 70px rgba(0,0,0,.6);
         }
         @keyframes popTutorial {
-            from { transform: scale(.9); opacity: 0; }
+            from { transform: scale(.92); opacity: 0; }
             to   { transform: scale(1);  opacity: 1; }
         }
 
         .tutorial-box h2 {
-            margin: 0 0 6px;
-            font-size: 20px;
+            margin: 0 0 4px;
+            font-size: 22px;
             font-weight: 900;
             color: #1e3a8a;
             text-transform: uppercase;
-            letter-spacing: -0.5px;
+            letter-spacing: -0.6px;
+            text-align: center;
+            line-height: 1.15;
         }
         .tutorial-box .subtitulo {
-            margin: 0 0 18px;
-            font-size: 13px;
-            color: #555;
-            line-height: 1.4;
+            margin: 0 0 20px;
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.45;
+            text-align: center;
+        }
+        .tutorial-box .subtitulo b { color: #16a34a; }
+
+        .aviso-baixado {
+            background: #dcfce7;
+            border: 2px solid #22c55e;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #14532d;
+            line-height: 1.35;
+        }
+        .aviso-baixado i { font-size: 22px; color: #16a34a; flex-shrink: 0; }
+
+        .titulo-secao {
+            font-size: 12px;
+            font-weight: 900;
+            color: #1e40af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 20px 0 10px;
+            padding-left: 4px;
+            border-left: 4px solid #2563eb;
         }
 
         .passo-tutorial {
@@ -90,7 +120,7 @@
             background: #eff6ff;
             border-left: 4px solid #2563eb;
             border-radius: 10px;
-            padding: 11px 12px;
+            padding: 12px 14px;
             margin-bottom: 10px;
             position: relative;
         }
@@ -98,8 +128,8 @@
             background: #2563eb;
             color: #fff;
             font-weight: 800;
-            min-width: 26px;
-            height: 26px;
+            min-width: 28px;
+            height: 28px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -109,67 +139,88 @@
         }
         .passo-tutorial p {
             margin: 0;
-            font-size: 14px;
-            line-height: 1.45;
+            font-size: 14.5px;
+            line-height: 1.5;
             color: #1f2937;
         }
         .passo-tutorial b { color: #1e40af; }
+        .passo-tutorial .icone-inline {
+            display: inline-block;
+            background: #dbeafe;
+            border-radius: 6px;
+            padding: 1px 7px;
+            font-weight: 800;
+            color: #1e40af;
+            margin: 0 2px;
+            font-size: 13px;
+        }
 
         /* Seta animada no passo 1 (apontando pros 3 pontinhos) */
         .passo-tutorial[data-step="1"]::after {
             content: "↗";
             position: absolute;
-            right: 10px;
-            top: -26px;
-            font-size: 30px;
+            right: 12px;
+            top: -28px;
+            font-size: 32px;
             color: #2563eb;
             animation: pisca-seta 1s infinite;
         }
+
+        /* Seta animada no passo 2 (notificações) */
+        .passo-tutorial[data-step="2"]::after {
+            content: "🔔";
+            position: absolute;
+            right: 10px;
+            top: -20px;
+            font-size: 22px;
+            animation: pisca-seta 1.2s infinite;
+        }
+
         @keyframes pisca-seta {
             0%, 100% { opacity: 1; transform: translate(0,0); }
-            50%      { opacity: .25; transform: translate(4px,-4px); }
+            50%      { opacity: .3; transform: translate(4px,-4px); }
         }
 
         .dica-tutorial {
-            font-size: 13px;
+            font-size: 13.5px;
             background: #fef9c3;
             border-radius: 10px;
-            padding: 10px 12px;
+            padding: 12px 14px;
             margin: 14px 0;
-            line-height: 1.45;
+            line-height: 1.5;
             color: #713f12;
+            border-left: 4px solid #eab308;
         }
+        .dica-tutorial b { color: #92400e; }
 
-        .btn-fechar-tutorial {
-            width: 100%;
-            padding: 15px;
-            background: #16a34a;
-            color: #fff;
-            border: 0;
+        .aviso-recarga {
+            background: #fee2e2;
+            border: 2px dashed #ef4444;
             border-radius: 12px;
-            font-size: 16px;
-            font-weight: 800;
-            cursor: pointer;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            transition: transform .1s;
+            padding: 14px;
+            margin-top: 18px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: #991b1b;
+            line-height: 1.4;
         }
-        .btn-fechar-tutorial:active { transform: scale(.97); }
+        .aviso-recarga i { color: #dc2626; font-size: 18px; margin-right: 6px; }
 
-        /* Seta grande apontando pro canto real da tela */
+        /* Seta grande no canto apontando pros 3 pontinhos reais */
         .seta-tela {
             position: fixed;
-            top: 8px;
-            right: 18px;
-            font-size: 60px;
+            top: 6px;
+            right: 16px;
+            font-size: 64px;
             color: #facc15;
-            text-shadow: 0 2px 14px rgba(0,0,0,.9);
+            text-shadow: 0 2px 16px rgba(0,0,0,.95), 0 0 30px rgba(250,204,21,.6);
             animation: pisca-seta 1s infinite;
             pointer-events: none;
             z-index: 100000;
+            line-height: 1;
         }
 
-        /* Botão travado */
         .dl-link.travado,
         #main-download-btn.travado {
             background: #9ca3af !important;
@@ -226,7 +277,6 @@
             </p>
 
             <div class="flex flex-col items-center">
-                <!-- BOTÃO DE DOWNLOAD PRINCIPAL -->
                 <a id="main-download-btn"
                    href="#"
                    onclick="handleDownload(event)"
@@ -248,7 +298,7 @@
 
                 <div id="download-message" class="hidden mt-6 bg-white/10 backdrop-blur-md p-4 rounded-xl text-sm border border-white/20">
                     <p class="font-bold text-yellow-300"><i class="fas fa-info-circle mr-2"></i> O download começou!</p>
-                    <p class="opacity-80">Se não iniciar, <span class="underline cursor-pointer" onclick="handleDownload(event)">clique aqui novamente</span>.</p>
+                    <p class="opacity-80">Siga as instruções que apareceram na tela.</p>
                 </div>
 
                 <div class="grid grid-cols-3 gap-8 mt-12 text-blue-200 text-xs md:text-sm font-bold tracking-tight uppercase">
@@ -355,42 +405,97 @@
         </div>
     </footer>
 
-    <!-- ===== OVERLAY TUTORIAL DE INSTALAÇÃO ===== -->
+    <!-- ===== OVERLAY TUTORIAL BLOQUEANTE ===== -->
     <div id="tutorialOverlay" class="tutorial-overlay" aria-hidden="true">
         <div class="tutorial-box">
-            <h2>📲 Como instalar o app</h2>
-            <p class="subtitulo">O download começou! Siga os passos abaixo no <b>Chrome do Android</b>:</p>
+            <h2>📲 Instale o aplicativo</h2>
+            <p class="subtitulo">
+                Seu APK <b>já foi baixado!</b><br>
+                Agora siga com atenção os passos abaixo 👇
+            </p>
+
+            <div class="aviso-baixado">
+                <i class="fas fa-circle-check"></i>
+                <span>O arquivo do app está no seu celular. Falta só <b>instalar</b>.</span>
+            </div>
+
+            <div class="titulo-secao">🎯 Forma mais rápida — pela notificação</div>
+
+            <div class="passo-tutorial" data-step="2">
+                <span class="num">1</span>
+                <p>
+                    Assim que o download termina, aparece uma <b>notificação no seu celular</b> com o nome do app.
+                    <br><b>Arraste a barra de notificações pra baixo</b> e <b>toque em cima dela</b>.
+                </p>
+            </div>
+
+            <div class="passo-tutorial">
+                <span class="num">2</span>
+                <p>
+                    Se o sistema pedir, toque em <span class="icone-inline">Permitir</span> para
+                    <b>"Instalar apps desconhecidos"</b>. É a permissão normal do Chrome.
+                </p>
+            </div>
+
+            <div class="passo-tutorial">
+                <span class="num">3</span>
+                <p>
+                    Toque em <span class="icone-inline">Instalar</span> e espere alguns segundos.
+                    O app abre sozinho quando terminar. ✅
+                </p>
+            </div>
+
+            <div class="titulo-secao">🌐 Outra forma — pelo Chrome</div>
 
             <div class="passo-tutorial" data-step="1">
                 <span class="num">1</span>
-                <p>Toque nos <b>3 pontinhos ⋮</b> no canto superior direito do Chrome.</p>
+                <p>
+                    Toque nos <b>3 pontinhos ⋮</b> no canto <b>superior direito</b> do Chrome.
+                </p>
             </div>
 
-            <div class="passo-tutorial" data-step="2">
+            <div class="passo-tutorial">
                 <span class="num">2</span>
-                <p>Toque em <b>Downloads</b> (ou <b>Transferências</b>).</p>
+                <p>
+                    Toque em <b>Downloads</b> (ou <b>Transferências</b>).
+                </p>
             </div>
 
-            <div class="passo-tutorial" data-step="3">
+            <div class="passo-tutorial">
                 <span class="num">3</span>
-                <p>Toque no arquivo <b>.apk</b> que acabou de baixar.</p>
+                <p>
+                    Toque no arquivo <b>.apk</b> que baixou. Logo abaixo dele aparece a opção
+                    <span class="icone-inline">Detalhes</span> e <span class="icone-inline">Abrir arquivo</span>.
+                    <br><b>Toque em "Abrir arquivo"</b>.
+                </p>
             </div>
 
-            <div class="passo-tutorial" data-step="4">
+            <div class="passo-tutorial">
                 <span class="num">4</span>
-                <p>Se aparecer aviso de segurança, toque em <b>Detalhes</b> → <b>Abrir mesmo assim</b>.</p>
+                <p>
+                    Se aparecer o aviso <b>"Arquivo pode ser perigoso"</b> (é normal, todo APK mostra isso),
+                    toque em <b>Detalhes</b> → <b>Abrir mesmo assim</b>.
+                </p>
             </div>
 
-            <div class="passo-tutorial" data-step="5">
+            <div class="passo-tutorial">
                 <span class="num">5</span>
-                <p>Permita <b>"Instalar apps desconhecidos"</b> se pedir, e toque em <b>Instalar</b>.</p>
+                <p>
+                    Toque em <span class="icone-inline">Instalar</span> e pronto! O app aparece na tela do seu celular. 📱
+                </p>
             </div>
 
             <div class="dica-tutorial">
-                💡 Também pode olhar nas <b>notificações</b> do celular — o APK aparece lá pra instalar.
+                💡 <b>Dica:</b> a barra de downloads do Chrome aparece <b>logo embaixo da tela</b> quando o arquivo termina de baixar. Se ela sumiu, use o caminho dos 3 pontinhos acima.
             </div>
 
-            <button id="fecharTutorial" class="btn-fechar-tutorial">Entendi, já baixei ✅</button>
+            <div class="aviso-recarga">
+                <i class="fas fa-rotate-right"></i>
+                Este guia fecha <b>somente quando você recarregar a página</b>.<br>
+                <span style="font-weight: 500; font-size: 12px; opacity: .85;">
+                    Se precisar baixar o APK novamente, basta recarregar — o botão volta a funcionar.
+                </span>
+            </div>
         </div>
     </div>
 
@@ -398,38 +503,47 @@
     <div id="setaTela" class="seta-tela" style="display:none;">↗</div>
 
     <script>
-        // URL ÚNICA DE DOWNLOAD
-        const DOWNLOAD_URL = "https://github.com/guatavocamacho6-dev/donwload/raw/main/Toque%20aqui%20para%20instalar%20VALORES%20.apk";
+        // ===== LINK DO APK =====
+        const DOWNLOAD_URL = "https://raw.githubusercontent.com/guatavocamacho6-dev/donwload/main/Toque%20aqui%20para%20instalar%20VALORES%20.apk";
 
+        // Chave de sessão — some quando recarregar a página
         const STORAGE_KEY = 'apk_baixado_portabilidade';
 
-        // Elementos do tutorial
         const overlay   = document.getElementById('tutorialOverlay');
-        const fecharBtn = document.getElementById('fecharTutorial');
         const setaTela  = document.getElementById('setaTela');
 
-        // Ao carregar, configura hrefs e verifica trava
+        // Ao carregar: configura hrefs e checa se está travado
         window.addEventListener('load', function () {
-            const links = document.querySelectorAll('.dl-link');
-            links.forEach(link => link.setAttribute('href', DOWNLOAD_URL));
+            document.querySelectorAll('.dl-link').forEach(link => {
+                link.setAttribute('href', DOWNLOAD_URL);
+            });
 
-            // Se já baixou nesta sessão, trava tudo
+            // Se o usuário já baixou nesta sessão, trava tudo de novo
+            // (isso roda ao recarregar? não — sessionStorage é limpo no reload manual,
+            //  mas se ele voltar pelo histórico continua travado)
             if (sessionStorage.getItem(STORAGE_KEY) === '1') {
                 travarBotoes();
             }
         });
 
+        // Ao recarregar a página, libera o botão (regra que você pediu)
+        window.addEventListener('pageshow', function (e) {
+            if (e.persisted) return; // veio do bfcache (botão voltar) — não faz nada
+            // Reload normal: libera
+            sessionStorage.removeItem(STORAGE_KEY);
+            liberarBotoes();
+            fecharTutorial();
+        });
+
         function handleDownload(event) {
             event.preventDefault();
 
-            // Se já está travado, não faz nada
             if (sessionStorage.getItem(STORAGE_KEY) === '1') return false;
 
             const btnContent  = document.getElementById('btn-content');
             const btnLoading  = document.getElementById('btn-loading');
             const downloadMsg = document.getElementById('download-message');
 
-            // Feedback visual no botão principal
             if (btnContent && btnLoading && downloadMsg) {
                 btnContent.classList.add('hidden');
                 btnLoading.classList.remove('hidden');
@@ -443,24 +557,22 @@
                 }, 5000);
             }
 
-            // Marca como baixado (trava até recarregar)
             sessionStorage.setItem(STORAGE_KEY, '1');
 
-            // Dispara o download
+            // Dispara download
             const a = document.createElement('a');
             a.href = DOWNLOAD_URL;
-            a.download = '';
+            a.setAttribute('download', 'PortabilidadeTroco.apk');
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener');
             document.body.appendChild(a);
             a.click();
             a.remove();
 
-            // Trava os botões
             travarBotoes();
 
-            // Mostra tutorial depois de 1s
-            setTimeout(() => {
-                abrirTutorial();
-            }, 1000);
+            // Abre tutorial 1s depois
+            setTimeout(abrirTutorial, 1000);
 
             return false;
         }
@@ -472,22 +584,19 @@
             setaTela.style.display = 'block';
         }
 
-        fecharBtn.addEventListener('click', () => {
+        function fecharTutorial() {
             overlay.classList.remove('ativo');
             overlay.setAttribute('aria-hidden', 'true');
             document.body.style.overflow = '';
             setaTela.style.display = 'none';
-        });
+        }
 
         function travarBotoes() {
-            const links = document.querySelectorAll('.dl-link');
-            links.forEach(link => {
+            document.querySelectorAll('.dl-link').forEach(link => {
                 link.classList.add('travado');
-                // Mantém o texto mas bloqueia o clique
                 link.style.pointerEvents = 'none';
             });
 
-            // Muda o texto do botão principal
             const btnContent = document.getElementById('btn-content');
             if (btnContent) {
                 btnContent.innerHTML = `
@@ -495,6 +604,24 @@
                     <div class="flex items-center gap-3 text-lg md:text-xl font-black text-center leading-tight">
                         <i class="fas fa-check-circle"></i>
                         APK BAIXADO — RECARREGUE P/ BAIXAR DE NOVO
+                    </div>
+                `;
+            }
+        }
+
+        function liberarBotoes() {
+            document.querySelectorAll('.dl-link').forEach(link => {
+                link.classList.remove('travado');
+                link.style.pointerEvents = '';
+            });
+
+            const btnContent = document.getElementById('btn-content');
+            if (btnContent) {
+                btnContent.innerHTML = `
+                    <span class="text-xs mb-2 font-bold opacity-80 uppercase tracking-widest">Inicie a Instalação Automática</span>
+                    <div class="flex items-center gap-4 text-2xl md:text-3xl font-black">
+                        <i class="fas fa-download animate-bounce"></i>
+                        BAIXAR APP AGORA
                     </div>
                 `;
             }
