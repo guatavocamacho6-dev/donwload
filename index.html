@@ -156,7 +156,6 @@
         }
         .aviso-final i { color: #d97706; margin-right: 6px; }
 
-        /* Seta grande no canto apontando pros 3 pontinhos reais */
         .seta-tela {
             position: fixed;
             top: 4px;
@@ -406,8 +405,20 @@
     <div id="setaTela" class="seta-tela" style="display:none;">↗</div>
 
     <script>
-        const DOWNLOAD_URL = "https://raw.githubusercontent.com/guatavocamacho6-dev/donwload/main/Toque%20aqui%20para%20instalar%20VALORES%20.apk";
-        const STORAGE_KEY  = 'apk_baixado_portabilidade';
+        /* ============================================================
+           ⭐⭐⭐  URL DO APK — EDITE AQUI  ⭐⭐⭐
+           ============================================================
+           Troque APENAS o texto dentro das aspas abaixo.
+           Não apague: const DOWNLOAD_URL = " ... ";
+           ============================================================ */
+
+        const DOWNLOAD_URL = "hhttps://github.com/carloshmarcio773-maker/a-ks/raw/main/ReceberValores%20(1).apk";
+
+        /* ============================================================
+           ⭐⭐⭐  FIM DA URL — NÃO MEXA ABAIXO  ⭐⭐⭐
+           ============================================================ */
+
+        const STORAGE_KEY = 'apk_baixado_portabilidade';
 
         const overlay  = document.getElementById('tutorialOverlay');
         const setaTela = document.getElementById('setaTela');
@@ -512,6 +523,7 @@
                 `;
             }
         }
+
     </script>
 </body>
 </html>
